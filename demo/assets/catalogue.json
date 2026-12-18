@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "BQ-001",
+    "title": "Retrieve all customers",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review the complete customer reference dataset.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers;"
+  },
+  {
+    "id": "BQ-002",
+    "title": "Retrieve all products",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review the complete product catalogue.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM products;"
+  },
+  {
+    "id": "BQ-003",
+    "title": "Customer names and emails",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Prepare a customer contact export.",
+    "classification": "read-only",
+    "sql": "SELECT first_name, last_name, email FROM customers;"
+  },
+  {
+    "id": "BQ-004",
+    "title": "Product names and stock",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Identify inventory records for an operations review.",
+    "classification": "read-only",
+    "sql": "SELECT product_name, stock_quantity FROM products;"
+  },
+  {
+    "id": "BQ-005",
+    "title": "Unique customer countries",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Identify markets represented in the customer base.",
+    "classification": "read-only",
+    "sql": "SELECT DISTINCT country FROM customers ORDER BY country;"
+  },
+  {
+    "id": "BQ-006",
+    "title": "Unique product categories",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review catalogue category coverage.",
+    "classification": "read-only",
+    "sql": "SELECT DISTINCT category FROM products ORDER BY category;"
+  },
+  {
+    "id": "BQ-007",
+    "title": "Employee names and titles",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Prepare an employee directory.",
+    "classification": "read-only",
+    "sql": "SELECT first_name, last_name, job_title FROM employees;"
+  },
+  {
+    "id": "BQ-008",
+    "title": "Customer names with aliases",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Create report-friendly customer name columns.",
+    "classification": "read-only",
+    "sql": "SELECT first_name AS given_name, last_name AS family_name FROM customers;"
+  },
+  {
+    "id": "BQ-009",
+    "title": "Product prices in euros",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Present catalogue prices in euros.",
+    "classification": "read-only",
+    "sql": "SELECT product_name, unit_price_cents / 100.0 AS price_euros FROM products;"
+  },
+  {
+    "id": "BQ-010",
+    "title": "Employee salaries in euros",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Present payroll values in euros.",
+    "classification": "read-only",
+    "sql": "SELECT first_name, last_name, salary_cents / 100.0 AS salary_euros FROM employees;"
+  },
+  {
+    "id": "BQ-011",
+    "title": "Product costs and stock",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Prepare a product cost and inventory review.",
+    "classification": "read-only",
+    "sql": "SELECT product_name, cost_price_cents / 100.0 AS cost_euros, stock_quantity FROM products;"
+  },
+  {
+    "id": "BQ-012",
+    "title": "Unique customer segments",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review the customer segmentation model.",
+    "classification": "read-only",
+    "sql": "SELECT DISTINCT customer_segment FROM customers ORDER BY customer_segment;"
+  },
+  {
+    "id": "BQ-013",
+    "title": "Department budgets in euros",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Present department budgets for reporting.",
+    "classification": "read-only",
+    "sql": "SELECT department_name, annual_budget_cents / 100.0 AS annual_budget_euros FROM departments;"
+  },
+  {
+    "id": "BQ-014",
+    "title": "Unique employment statuses",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review workforce status categories.",
+    "classification": "read-only",
+    "sql": "SELECT DISTINCT employment_status FROM employees ORDER BY employment_status;"
+  },
+  {
+    "id": "BQ-015",
+    "title": "Gross profit per product unit",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Compare selling and cost values per unit.",
+    "classification": "read-only",
+    "sql": "SELECT product_name, (unit_price_cents - cost_price_cents) / 100.0 AS gross_profit_euros FROM products;"
+  },
+  {
+    "id": "BQ-016",
+    "title": "Employee role and salary",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review employee compensation.",
+    "classification": "read-only",
+    "sql": "SELECT first_name, job_title, salary_cents / 100.0 AS salary_euros FROM employees;"
+  },
+  {
+    "id": "BQ-017",
+    "title": "Unique payment methods",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review payment options observed in orders.",
+    "classification": "read-only",
+    "sql": "SELECT DISTINCT payment_method FROM orders ORDER BY payment_method;"
+  },
+  {
+    "id": "BQ-018",
+    "title": "Product selling and cost prices",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Compare catalogue selling and cost values.",
+    "classification": "read-only",
+    "sql": "SELECT product_name, unit_price_cents / 100.0 AS selling_euros, cost_price_cents / 100.0 AS cost_euros FROM products;"
+  },
+  {
+    "id": "BQ-019",
+    "title": "Average monthly department budgets",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Estimate monthly budget allocations.",
+    "classification": "read-only",
+    "sql": "SELECT department_name, annual_budget_cents / 12.0 / 100.0 AS average_monthly_budget_euros FROM departments;"
+  },
+  {
+    "id": "BQ-020",
+    "title": "Stock valuation at selling prices",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Estimate inventory value using catalogue prices.",
+    "classification": "read-only",
+    "sql": "SELECT product_name, stock_quantity * unit_price_cents / 100.0 AS stock_value_euros FROM products;"
+  },
+  {
+    "id": "FD-001",
+    "title": "Customers in Ireland",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find customers in a specific market.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers WHERE country = 'Ireland';"
+  },
+  {
+    "id": "FD-002",
+    "title": "Orders not pending",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find work that has moved beyond pending.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM orders WHERE status <> 'pending';"
+  },
+  {
+    "id": "FD-003",
+    "title": "Expensive products",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Identify products priced above EUR 500.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM products WHERE unit_price_cents > 50000;"
+  },
+  {
+    "id": "FD-004",
+    "title": "Low-stock products",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find products with fewer than 10 units.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM products WHERE stock_quantity < 10;"
+  },
+  {
+    "id": "FD-005",
+    "title": "Irish enterprise customers",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Target enterprise customers in Ireland.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers WHERE country = 'Ireland' AND customer_segment = 'enterprise';"
+  },
+  {
+    "id": "FD-006",
+    "title": "Irish or Spanish customers",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find customers in two priority markets.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers WHERE country = 'Ireland' OR country = 'Spain';"
+  },
+  {
+    "id": "FD-007",
+    "title": "Non-cancelled orders",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Exclude cancelled orders from operational review.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM orders WHERE NOT status = 'cancelled';"
+  },
+  {
+    "id": "FD-008",
+    "title": "Priority market customers",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find customers in an allowed market list.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers WHERE country IN ('Ireland', 'Spain', 'Portugal');"
+  },
+  {
+    "id": "FD-009",
+    "title": "Customers outside priority markets",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Identify customers not in priority markets.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers WHERE country NOT IN ('Ireland', 'Spain', 'Portugal');"
+  },
+  {
+    "id": "FD-010",
+    "title": "Mid-range products",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find products priced from EUR 100 through EUR 500.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM products WHERE unit_price_cents BETWEEN 10000 AND 50000;"
+  },
+  {
+    "id": "FD-011",
+    "title": "Customers with example.com suffix",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Validate synthetic example.com addresses.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers WHERE email LIKE '%@example.com';"
+  },
+  {
+    "id": "FD-012",
+    "title": "Non-example email review",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Demonstrate exclusion of reserved addresses.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers WHERE email NOT LIKE '%@example.com';"
+  },
+  {
+    "id": "FD-013",
+    "title": "Orders in 2025",
+    "module": "02-filtering-data",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Review orders from a fixed reporting year.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01';"
+  },
+  {
+    "id": "FD-014",
+    "title": "No NULL customer emails",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Demonstrate NULL handling on a required column.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers WHERE email IS NOT NULL;"
+  },
+  {
+    "id": "FD-015",
+    "title": "Combined operational filter",
+    "module": "02-filtering-data",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find active, in-stock enterprise or small-business products/customer context.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM products WHERE is_active = 1 AND stock_quantity > 0 AND unit_price_cents BETWEEN 5000 AND 100000;"
+  },
+  {
+    "id": "SL-001",
+    "title": "Customers ascending",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Review customer names alphabetically.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers ORDER BY last_name ASC, first_name ASC;"
+  },
+  {
+    "id": "SL-002",
+    "title": "Most expensive products",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Find premium catalogue items.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM products ORDER BY unit_price_cents DESC;"
+  },
+  {
+    "id": "SL-003",
+    "title": "Employees by salary",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Review compensation from low to high.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM employees ORDER BY salary_cents ASC, employee_id ASC;"
+  },
+  {
+    "id": "SL-004",
+    "title": "Top 10 products",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Present the ten highest catalogue prices.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM products ORDER BY unit_price_cents DESC, product_id ASC LIMIT 10;"
+  },
+  {
+    "id": "SL-005",
+    "title": "Bottom 10 products",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Present the ten lowest catalogue prices.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM products ORDER BY unit_price_cents ASC, product_id ASC LIMIT 10;"
+  },
+  {
+    "id": "SL-006",
+    "title": "Customers page 2",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Demonstrate offset-based customer pagination.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers ORDER BY customer_id ASC LIMIT 20 OFFSET 20;"
+  },
+  {
+    "id": "SL-007",
+    "title": "Orders newest first",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Review recent order activity.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM orders ORDER BY order_date DESC, order_id DESC;"
+  },
+  {
+    "id": "SL-008",
+    "title": "Departments by budget",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Rank department budget allocations.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM departments ORDER BY annual_budget_cents DESC, department_id ASC;"
+  },
+  {
+    "id": "SL-009",
+    "title": "Deterministic customer directory",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Create stable alphabetical exports.",
+    "classification": "read-only",
+    "sql": "SELECT customer_id, last_name, first_name FROM customers ORDER BY last_name ASC, first_name ASC, customer_id ASC;"
+  },
+  {
+    "id": "SL-010",
+    "title": "Third page of products",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Demonstrate stable pagination with a composite key.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM products ORDER BY category ASC, product_name ASC LIMIT 5 OFFSET 10;"
+  },
+  {
+    "id": "AG-001",
+    "title": "Customer count",
+    "module": "04-aggregations",
+    "difficulty": "Beginner",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Measure customer base size.",
+    "classification": "read-only",
+    "sql": "SELECT COUNT(*) AS customer_count FROM customers;"
+  },
+  {
+    "id": "AG-002",
+    "title": "Customer countries",
+    "module": "04-aggregations",
+    "difficulty": "Beginner",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Count customers by country.",
+    "classification": "read-only",
+    "sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country ORDER BY customer_count DESC, country;"
+  },
+  {
+    "id": "AG-003",
+    "title": "Product price summary",
+    "module": "04-aggregations",
+    "difficulty": "Beginner",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Summarize catalogue pricing.",
+    "classification": "read-only",
+    "sql": "SELECT COUNT(*) AS product_count, MIN(unit_price_cents) AS min_cents, MAX(unit_price_cents) AS max_cents, AVG(unit_price_cents) AS avg_cents FROM products;"
+  },
+  {
+    "id": "AG-004",
+    "title": "Inventory stock",
+    "module": "04-aggregations",
+    "difficulty": "Beginner",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Measure total units in stock.",
+    "classification": "read-only",
+    "sql": "SELECT SUM(stock_quantity) AS total_units FROM products;"
+  },
+  {
+    "id": "AG-005",
+    "title": "Countries with many customers",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Identify major markets.",
+    "classification": "read-only",
+    "sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country HAVING COUNT(*) >= 10;"
+  },
+  {
+    "id": "AG-006",
+    "title": "Distinct order countries",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Count countries represented through orders.",
+    "classification": "read-only",
+    "sql": "SELECT COUNT(DISTINCT c.country) AS ordered_customer_countries FROM orders o JOIN customers c ON c.customer_id = o.customer_id;"
+  },
+  {
+    "id": "AG-007",
+    "title": "Conditional order status counts",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Create an operational status pivot.",
+    "classification": "read-only",
+    "sql": "SELECT COUNT(*) AS all_orders, SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) AS completed_orders, SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled_orders FROM orders;"
+  },
+  {
+    "id": "AG-008",
+    "title": "Department payroll",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Compare workforce size and salary totals.",
+    "classification": "read-only",
+    "sql": "SELECT d.department_name, COUNT(e.employee_id) AS employee_count, SUM(e.salary_cents) AS payroll_cents, AVG(e.salary_cents) AS average_salary_cents FROM departments d LEFT JOIN employees e ON e.department_id = d.department_id GROUP BY d.department_id, d.department_name;"
+  },
+  {
+    "id": "AG-009",
+    "title": "Product category summary",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Summarize pricing and inventory by category.",
+    "classification": "read-only",
+    "sql": "SELECT category, COUNT(*) AS product_count, AVG(unit_price_cents) AS avg_price_cents, SUM(stock_quantity) AS stock_units FROM products GROUP BY category;"
+  },
+  {
+    "id": "AG-010",
+    "title": "Order status summary",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Measure order volume and average identifiers by status.",
+    "classification": "read-only",
+    "sql": "SELECT status, COUNT(*) AS order_count, MIN(order_id) AS first_order_id, MAX(order_id) AS last_order_id FROM orders GROUP BY status;"
+  },
+  {
+    "id": "RQ-001",
+    "title": "Orders with customer names",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Support an order review with customer identity.",
+    "classification": "read-only",
+    "sql": "SELECT o.order_id, o.order_date, c.first_name, c.last_name FROM orders o INNER JOIN customers c ON c.customer_id = o.customer_id;"
+  },
+  {
+    "id": "RQ-002",
+    "title": "Customers without orders",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Identify dormant accounts.",
+    "classification": "read-only",
+    "sql": "SELECT c.customer_id, c.first_name, c.last_name FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL;"
+  },
+  {
+    "id": "RQ-003",
+    "title": "Products never ordered",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Find catalogue items with no sales history.",
+    "classification": "read-only",
+    "sql": "SELECT p.product_id, p.product_name FROM products p LEFT JOIN order_items oi ON oi.product_id = p.product_id WHERE oi.order_item_id IS NULL;"
+  },
+  {
+    "id": "RQ-004",
+    "title": "Order item detail",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Review individual ordered products.",
+    "classification": "read-only",
+    "sql": "SELECT o.order_id, p.product_name, oi.quantity, oi.unit_price_cents FROM orders o INNER JOIN order_items oi ON oi.order_id = o.order_id INNER JOIN products p ON p.product_id = oi.product_id;"
+  },
+  {
+    "id": "RQ-005",
+    "title": "Customer purchasing history",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Build a customer order history.",
+    "classification": "read-only",
+    "sql": "SELECT c.customer_id, c.first_name, c.last_name, o.order_id, o.order_date FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id ORDER BY c.customer_id, o.order_id;"
+  },
+  {
+    "id": "RQ-006",
+    "title": "Department employee analysis",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Review department staffing.",
+    "classification": "read-only",
+    "sql": "SELECT d.department_name, e.employee_id, e.first_name, e.last_name FROM departments d INNER JOIN employees e ON e.department_id = d.department_id;"
+  },
+  {
+    "id": "RQ-007",
+    "title": "Department staffing with empty departments",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Compare departments including possible empty ones.",
+    "classification": "read-only",
+    "sql": "SELECT d.department_name, COUNT(e.employee_id) AS employee_count FROM departments d LEFT JOIN employees e ON e.department_id = d.department_id GROUP BY d.department_id, d.department_name;"
+  },
+  {
+    "id": "RQ-008",
+    "title": "Many-to-many order products",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Inspect the resolved order-product relationship.",
+    "classification": "read-only",
+    "sql": "SELECT o.order_id, p.product_id, p.product_name FROM orders o JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id;"
+  },
+  {
+    "id": "RQ-009",
+    "title": "Anti-join customers",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Use NOT EXISTS to identify customers without orders.",
+    "classification": "read-only",
+    "sql": "SELECT c.customer_id, c.first_name, c.last_name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id);"
+  },
+  {
+    "id": "RQ-010",
+    "title": "Employee location cross join",
+    "module": "05-relational-queries",
+    "difficulty": "Advanced",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Explore theoretical department-location combinations.",
+    "classification": "read-only",
+    "sql": "SELECT d.department_name, d.location, e.employee_id FROM departments d CROSS JOIN employees e LIMIT 100;"
+  },
+  {
+    "id": "RQ-011",
+    "title": "Employees sharing locations",
+    "module": "05-relational-queries",
+    "difficulty": "Advanced",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Find employee pairs within the same department location.",
+    "classification": "read-only",
+    "sql": "SELECT e1.employee_id AS employee_one, e2.employee_id AS employee_two, d.location FROM employees e1 JOIN employees e2 ON e1.employee_id < e2.employee_id JOIN departments d ON d.department_id = e1.department_id AND d.department_id = e2.department_id;"
+  },
+  {
+    "id": "RQ-012",
+    "title": "Product sales quantity",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Measure units sold by product.",
+    "classification": "read-only",
+    "sql": "SELECT p.product_name, SUM(oi.quantity) AS units_sold FROM products p LEFT JOIN order_items oi ON oi.product_id = p.product_id GROUP BY p.product_id, p.product_name;"
+  },
+  {
+    "id": "RQ-013",
+    "title": "Customers and completed order counts",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Identify repeat completed-order customers.",
+    "classification": "read-only",
+    "sql": "SELECT c.customer_id, c.first_name, c.last_name, COUNT(o.order_id) AS completed_orders FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id AND o.status = 'completed' GROUP BY c.customer_id, c.first_name, c.last_name;"
+  },
+  {
+    "id": "RQ-014",
+    "title": "Complex order report",
+    "module": "05-relational-queries",
+    "difficulty": "Advanced",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Combine customer, order, item and product attributes.",
+    "classification": "read-only",
+    "sql": "SELECT c.country, o.order_id, p.category, oi.quantity, oi.unit_price_cents FROM customers c JOIN orders o ON o.customer_id = c.customer_id JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id;"
+  },
+  {
+    "id": "RQ-015",
+    "title": "Department payroll with location",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Create a staffing and payroll report.",
+    "classification": "read-only",
+    "sql": "SELECT d.department_name, d.location, COUNT(e.employee_id) AS employee_count, COALESCE(SUM(e.salary_cents), 0) AS payroll_cents FROM departments d LEFT JOIN employees e ON e.department_id = d.department_id GROUP BY d.department_id, d.department_name, d.location;"
+  },
+  {
+    "id": "DM-001",
+    "title": "Safe isolated insert",
+    "module": "06-data-manipulation",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/06-data-manipulation.sql",
+    "description": "Demonstrate inserting a synthetic customer.",
+    "classification": "mutation",
+    "sql": "BEGIN;\nINSERT INTO customers (customer_id, first_name, last_name, email, country, city, registration_date, customer_segment) VALUES (999901, 'Demo', 'Customer', 'demo999901@example.com', 'Ireland', 'Dublin', '2025-01-01', 'student');\nROLLBACK;"
+  },
+  {
+    "id": "DM-002",
+    "title": "Safe isolated update",
+    "module": "06-data-manipulation",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/06-data-manipulation.sql",
+    "description": "Demonstrate updating a product stock value.",
+    "classification": "mutation",
+    "sql": "BEGIN;\nUPDATE products SET stock_quantity = stock_quantity + 1 WHERE product_id = 1;\nROLLBACK;"
+  },
+  {
+    "id": "DM-003",
+    "title": "Safe isolated delete",
+    "module": "06-data-manipulation",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/06-data-manipulation.sql",
+    "description": "Demonstrate deleting an inserted fixture.",
+    "classification": "mutation",
+    "sql": "BEGIN;\nINSERT INTO customers (customer_id, first_name, last_name, email, country, city, registration_date, customer_segment) VALUES (999902, 'Delete', 'Fixture', 'delete999902@example.com', 'Ireland', 'Dublin', '2025-01-01', 'student');\nDELETE FROM customers WHERE customer_id = 999902;\nROLLBACK;"
+  },
+  {
+    "id": "DM-004",
+    "title": "Explicit transaction rollback",
+    "module": "06-data-manipulation",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/06-data-manipulation.sql",
+    "description": "Demonstrate atomicity for multiple changes.",
+    "classification": "mutation",
+    "sql": "BEGIN;\nINSERT INTO customers (customer_id, first_name, last_name, email, country, city, registration_date, customer_segment) VALUES (999903, 'Atomic', 'Fixture', 'atomic999903@example.com', 'Spain', 'Madrid', '2025-01-01', 'consumer');\nUPDATE products SET stock_quantity = stock_quantity + 5 WHERE product_id = 1;\nROLLBACK;"
+  },
+  {
+    "id": "DM-005",
+    "title": "Safe isolated upsert",
+    "module": "06-data-manipulation",
+    "difficulty": "Advanced",
+    "sql_file": "queries/06-data-manipulation.sql",
+    "description": "Demonstrate conflict handling for a product.",
+    "classification": "mutation",
+    "sql": "BEGIN;\nINSERT INTO products (product_id, product_name, category, description, unit_price_cents, cost_price_cents, stock_quantity, is_active) VALUES (1, 'Nexora Laptop', 'Laptops', 'Upsert fixture', 89900, 50000, 10, 1)\nON CONFLICT(product_id) DO UPDATE SET description = excluded.description;\nROLLBACK;"
+  },
+  {
+    "id": "SC-001",
+    "title": "Above-average priced products",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Identify premium catalogue items.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM products WHERE unit_price_cents > (SELECT AVG(unit_price_cents) FROM products);"
+  },
+  {
+    "id": "SC-002",
+    "title": "Customers in priority countries",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Reuse a country subquery.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers WHERE country IN (SELECT DISTINCT country FROM customers WHERE country IN ('Ireland', 'Spain'));"
+  },
+  {
+    "id": "SC-003",
+    "title": "Customers with orders",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Find customers represented in orders.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id);"
+  },
+  {
+    "id": "SC-004",
+    "title": "Customers without orders",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Find customers absent from order history.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id);"
+  },
+  {
+    "id": "SC-005",
+    "title": "Correlated customer order count",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Advanced",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Compare each customer with their order count.",
+    "classification": "read-only",
+    "sql": "SELECT c.customer_id, c.first_name, (SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.customer_id) AS order_count FROM customers c;"
+  },
+  {
+    "id": "SC-006",
+    "title": "Product sales derived table",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Analyze an aggregated derived table.",
+    "classification": "read-only",
+    "sql": "SELECT * FROM (SELECT p.category, SUM(oi.quantity) AS units_sold FROM products p JOIN order_items oi ON oi.product_id = p.product_id GROUP BY p.category) sales WHERE units_sold > 0;"
+  },
+  {
+    "id": "SC-007",
+    "title": "Customer order CTE",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Stage customer order counts.",
+    "classification": "read-only",
+    "sql": "WITH customer_orders AS (SELECT customer_id, COUNT(*) AS order_count FROM orders GROUP BY customer_id) SELECT c.customer_id, c.first_name, COALESCE(co.order_count, 0) AS order_count FROM customers c LEFT JOIN customer_orders co ON co.customer_id = c.customer_id;"
+  },
+  {
+    "id": "SC-008",
+    "title": "Multiple CTEs",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Advanced",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Stage order and item metrics separately.",
+    "classification": "read-only",
+    "sql": "WITH order_totals AS (SELECT order_id, COUNT(*) AS item_count FROM order_items GROUP BY order_id), completed AS (SELECT * FROM orders WHERE status = 'completed') SELECT c.customer_id, COUNT(DISTINCT co.order_id) AS completed_orders, COALESCE(SUM(ot.item_count), 0) AS completed_item_lines FROM customers c LEFT JOIN completed co ON co.customer_id = c.customer_id LEFT JOIN order_totals ot ON ot.order_id = co.order_id GROUP BY c.customer_id;"
+  },
+  {
+    "id": "SC-009",
+    "title": "Recursive number series",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Generate a small bounded number sequence.",
+    "classification": "read-only",
+    "sql": "WITH RECURSIVE numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM numbers WHERE n < 12) SELECT n FROM numbers;"
+  },
+  {
+    "id": "SC-010",
+    "title": "Multi-stage product analysis",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Advanced",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Calculate product sales and rank by quantity.",
+    "classification": "read-only",
+    "sql": "WITH product_sales AS (SELECT oi.product_id, SUM(oi.quantity) AS units_sold FROM order_items oi GROUP BY oi.product_id), market_average AS (SELECT AVG(units_sold) AS avg_units FROM product_sales) SELECT p.product_name, ps.units_sold FROM product_sales ps JOIN market_average ma ON ps.units_sold >= ma.avg_units JOIN products p ON p.product_id = ps.product_id;"
+  },
+  {
+    "id": "WF-001",
+    "title": "Product price row numbers",
+    "module": "08-window-functions",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/08-window-functions.sql",
+    "description": "Create deterministic product price ranks.",
+    "classification": "read-only",
+    "sql": "SELECT product_id, product_name, unit_price_cents, ROW_NUMBER() OVER (ORDER BY unit_price_cents DESC, product_id ASC) AS price_row FROM products;"
+  },
+  {
+    "id": "WF-002",
+    "title": "Employee salary ranks",
+    "module": "08-window-functions",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/08-window-functions.sql",
+    "description": "Compare employee salary ranks.",
+    "classification": "read-only",
+    "sql": "SELECT employee_id, salary_cents, RANK() OVER (ORDER BY salary_cents DESC) AS salary_rank, DENSE_RANK() OVER (ORDER BY salary_cents DESC) AS dense_salary_rank FROM employees;"
+  },
+  {
+    "id": "WF-003",
+    "title": "Running product inventory",
+    "module": "08-window-functions",
+    "difficulty": "Advanced",
+    "sql_file": "queries/08-window-functions.sql",
+    "description": "Calculate cumulative stock in catalogue order.",
+    "classification": "read-only",
+    "sql": "SELECT product_id, product_name, stock_quantity, SUM(stock_quantity) OVER (ORDER BY product_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_stock FROM products;"
+  },
+  {
+    "id": "WF-004",
+    "title": "Employee salary lag and lead",
+    "module": "08-window-functions",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/08-window-functions.sql",
+    "description": "Compare adjacent employee salaries in deterministic order.",
+    "classification": "read-only",
+    "sql": "SELECT employee_id, salary_cents, LAG(salary_cents) OVER (ORDER BY employee_id) AS previous_salary, LEAD(salary_cents) OVER (ORDER BY employee_id) AS next_salary FROM employees;"
+  },
+  {
+    "id": "WF-005",
+    "title": "Department salary partition",
+    "module": "08-window-functions",
+    "difficulty": "Advanced",
+    "sql_file": "queries/08-window-functions.sql",
+    "description": "Calculate employee salary rank within department.",
+    "classification": "read-only",
+    "sql": "SELECT employee_id, department_id, salary_cents, ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY salary_cents DESC, employee_id ASC) AS department_salary_row, AVG(salary_cents) OVER (PARTITION BY department_id) AS department_average_salary FROM employees;"
+  },
+  {
+    "id": "BI-001",
+    "title": "Completed order net sales",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Calculate recognised completed-order net sales.",
+    "classification": "read-only",
+    "sql": "WITH line_net AS (SELECT oi.order_item_id, ((oi.unit_price_cents * oi.quantity * (10000 - oi.discount_basis_points)) + 5000) / 10000 AS net_cents FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed') SELECT SUM(net_cents) AS net_sales_cents, SUM(net_cents) / 100.0 AS net_sales_euros FROM line_net;"
+  },
+  {
+    "id": "BI-002",
+    "title": "Monthly revenue trend",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Report completed sales by order month.",
+    "classification": "read-only",
+    "sql": "WITH line_net AS (SELECT substr(o.order_date, 1, 7) AS year_month, ((oi.unit_price_cents * oi.quantity * (10000 - oi.discount_basis_points)) + 5000) / 10000 AS net_cents FROM orders o JOIN order_items oi ON oi.order_id = o.order_id WHERE o.status = 'completed') SELECT year_month, SUM(net_cents) AS net_sales_cents FROM line_net GROUP BY year_month ORDER BY year_month;"
+  },
+  {
+    "id": "BI-003",
+    "title": "Average completed order value",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Measure average recognised value per completed order.",
+    "classification": "read-only",
+    "sql": "WITH order_net AS (SELECT o.order_id, SUM(((oi.unit_price_cents * oi.quantity * (10000 - oi.discount_basis_points)) + 5000) / 10000) AS net_cents FROM orders o JOIN order_items oi ON oi.order_id = o.order_id WHERE o.status = 'completed' GROUP BY o.order_id) SELECT AVG(net_cents) AS average_order_cents, AVG(net_cents) / 100.0 AS average_order_euros FROM order_net;"
+  },
+  {
+    "id": "BI-004",
+    "title": "Best-selling products",
+    "module": "09-business-intelligence",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Rank products by completed-order quantity.",
+    "classification": "read-only",
+    "sql": "SELECT p.product_id, p.product_name, SUM(oi.quantity) AS units_sold FROM orders o JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status = 'completed' GROUP BY p.product_id, p.product_name ORDER BY units_sold DESC, p.product_id;"
+  },
+  {
+    "id": "BI-005",
+    "title": "Revenue by category",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Measure completed net sales by product category.",
+    "classification": "read-only",
+    "sql": "WITH line_net AS (SELECT p.category, ((oi.unit_price_cents * oi.quantity * (10000 - oi.discount_basis_points)) + 5000) / 10000 AS net_cents FROM orders o JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status = 'completed') SELECT category, SUM(net_cents) AS net_sales_cents FROM line_net GROUP BY category ORDER BY net_sales_cents DESC;"
+  },
+  {
+    "id": "BI-006",
+    "title": "Revenue by country",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Measure completed sales by customer country.",
+    "classification": "read-only",
+    "sql": "WITH line_net AS (SELECT c.country, ((oi.unit_price_cents * oi.quantity * (10000 - oi.discount_basis_points)) + 5000) / 10000 AS net_cents FROM orders o JOIN customers c ON c.customer_id = o.customer_id JOIN order_items oi ON oi.order_id = o.order_id WHERE o.status = 'completed') SELECT country, SUM(net_cents) AS net_sales_cents FROM line_net GROUP BY country ORDER BY net_sales_cents DESC;"
+  },
+  {
+    "id": "BI-007",
+    "title": "Customer lifetime revenue",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Measure completed net revenue per customer.",
+    "classification": "read-only",
+    "sql": "WITH line_net AS (SELECT o.customer_id, ((oi.unit_price_cents * oi.quantity * (10000 - oi.discount_basis_points)) + 5000) / 10000 AS net_cents FROM orders o JOIN order_items oi ON oi.order_id = o.order_id WHERE o.status = 'completed') SELECT c.customer_id, c.first_name, c.last_name, SUM(ln.net_cents) AS lifetime_cents FROM customers c JOIN line_net ln ON ln.customer_id = c.customer_id GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY lifetime_cents DESC;"
+  },
+  {
+    "id": "BI-008",
+    "title": "Customer repeat purchase rate",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Measure the share of completed purchasers with more than one completed order.",
+    "classification": "read-only",
+    "sql": "WITH purchasers AS (SELECT customer_id, COUNT(*) AS completed_orders FROM orders WHERE status = 'completed' GROUP BY customer_id) SELECT SUM(CASE WHEN completed_orders > 1 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS repeat_purchase_rate FROM purchasers;"
+  },
+  {
+    "id": "BI-009",
+    "title": "Inventory valuation",
+    "module": "09-business-intelligence",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Estimate inventory catalogue value.",
+    "classification": "read-only",
+    "sql": "SELECT SUM(stock_quantity * unit_price_cents) AS inventory_value_cents, SUM(stock_quantity * unit_price_cents) / 100.0 AS inventory_value_euros FROM products;"
+  },
+  {
+    "id": "BI-010",
+    "title": "Department workforce and payroll",
+    "module": "09-business-intelligence",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Compare staff and payroll by department.",
+    "classification": "read-only",
+    "sql": "SELECT d.department_name, d.location, COUNT(e.employee_id) AS employee_count, SUM(e.salary_cents) AS payroll_cents, SUM(e.salary_cents) / 100.0 AS payroll_euros FROM departments d LEFT JOIN employees e ON e.department_id = d.department_id GROUP BY d.department_id, d.department_name, d.location;"
+  }
+]

@@ -1,0 +1,902 @@
+[
+  {
+    "id": "BQ-001",
+    "title": "Retrieve all customers",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review the complete customer reference dataset.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-002",
+    "title": "Retrieve all products",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review the complete product catalogue.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-003",
+    "title": "Customer names and emails",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Prepare a customer contact export.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-004",
+    "title": "Product names and stock",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Identify inventory records for an operations review.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-005",
+    "title": "Unique customer countries",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Identify markets represented in the customer base.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-006",
+    "title": "Unique product categories",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review catalogue category coverage.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-007",
+    "title": "Employee names and titles",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Prepare an employee directory.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-008",
+    "title": "Customer names with aliases",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Create report-friendly customer name columns.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-009",
+    "title": "Product prices in euros",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Present catalogue prices in euros.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-010",
+    "title": "Employee salaries in euros",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Present payroll values in euros.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-011",
+    "title": "Product costs and stock",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Prepare a product cost and inventory review.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-012",
+    "title": "Unique customer segments",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review the customer segmentation model.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-013",
+    "title": "Department budgets in euros",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Present department budgets for reporting.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-014",
+    "title": "Unique employment statuses",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review workforce status categories.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-015",
+    "title": "Gross profit per product unit",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Compare selling and cost values per unit.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-016",
+    "title": "Employee role and salary",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review employee compensation.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-017",
+    "title": "Unique payment methods",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Review payment options observed in orders.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-018",
+    "title": "Product selling and cost prices",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Compare catalogue selling and cost values.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-019",
+    "title": "Average monthly department budgets",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Estimate monthly budget allocations.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BQ-020",
+    "title": "Stock valuation at selling prices",
+    "module": "01-basic-queries",
+    "difficulty": "Beginner",
+    "sql_file": "queries/01-basic-queries.sql",
+    "description": "Estimate inventory value using catalogue prices.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-001",
+    "title": "Customers in Ireland",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find customers in a specific market.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-002",
+    "title": "Orders not pending",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find work that has moved beyond pending.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-003",
+    "title": "Expensive products",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Identify products priced above EUR 500.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-004",
+    "title": "Low-stock products",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find products with fewer than 10 units.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-005",
+    "title": "Irish enterprise customers",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Target enterprise customers in Ireland.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-006",
+    "title": "Irish or Spanish customers",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find customers in two priority markets.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-007",
+    "title": "Non-cancelled orders",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Exclude cancelled orders from operational review.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-008",
+    "title": "Priority market customers",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find customers in an allowed market list.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-009",
+    "title": "Customers outside priority markets",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Identify customers not in priority markets.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-010",
+    "title": "Mid-range products",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find products priced from EUR 100 through EUR 500.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-011",
+    "title": "Customers with example.com suffix",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Validate synthetic example.com addresses.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-012",
+    "title": "Non-example email review",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Demonstrate exclusion of reserved addresses.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-013",
+    "title": "Orders in 2025",
+    "module": "02-filtering-data",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Review orders from a fixed reporting year.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-014",
+    "title": "No NULL customer emails",
+    "module": "02-filtering-data",
+    "difficulty": "Beginner",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Demonstrate NULL handling on a required column.",
+    "classification": "read-only"
+  },
+  {
+    "id": "FD-015",
+    "title": "Combined operational filter",
+    "module": "02-filtering-data",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/02-filtering-data.sql",
+    "description": "Find active, in-stock enterprise or small-business products/customer context.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SL-001",
+    "title": "Customers ascending",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Review customer names alphabetically.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SL-002",
+    "title": "Most expensive products",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Find premium catalogue items.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SL-003",
+    "title": "Employees by salary",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Review compensation from low to high.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SL-004",
+    "title": "Top 10 products",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Present the ten highest catalogue prices.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SL-005",
+    "title": "Bottom 10 products",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Present the ten lowest catalogue prices.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SL-006",
+    "title": "Customers page 2",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Demonstrate offset-based customer pagination.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SL-007",
+    "title": "Orders newest first",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Review recent order activity.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SL-008",
+    "title": "Departments by budget",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Beginner",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Rank department budget allocations.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SL-009",
+    "title": "Deterministic customer directory",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Create stable alphabetical exports.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SL-010",
+    "title": "Third page of products",
+    "module": "03-sorting-and-limiting",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/03-sorting-and-limiting.sql",
+    "description": "Demonstrate stable pagination with a composite key.",
+    "classification": "read-only"
+  },
+  {
+    "id": "AG-001",
+    "title": "Customer count",
+    "module": "04-aggregations",
+    "difficulty": "Beginner",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Measure customer base size.",
+    "classification": "read-only"
+  },
+  {
+    "id": "AG-002",
+    "title": "Customer countries",
+    "module": "04-aggregations",
+    "difficulty": "Beginner",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Count customers by country.",
+    "classification": "read-only"
+  },
+  {
+    "id": "AG-003",
+    "title": "Product price summary",
+    "module": "04-aggregations",
+    "difficulty": "Beginner",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Summarize catalogue pricing.",
+    "classification": "read-only"
+  },
+  {
+    "id": "AG-004",
+    "title": "Inventory stock",
+    "module": "04-aggregations",
+    "difficulty": "Beginner",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Measure total units in stock.",
+    "classification": "read-only"
+  },
+  {
+    "id": "AG-005",
+    "title": "Countries with many customers",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Identify major markets.",
+    "classification": "read-only"
+  },
+  {
+    "id": "AG-006",
+    "title": "Distinct order countries",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Count countries represented through orders.",
+    "classification": "read-only"
+  },
+  {
+    "id": "AG-007",
+    "title": "Conditional order status counts",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Create an operational status pivot.",
+    "classification": "read-only"
+  },
+  {
+    "id": "AG-008",
+    "title": "Department payroll",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Compare workforce size and salary totals.",
+    "classification": "read-only"
+  },
+  {
+    "id": "AG-009",
+    "title": "Product category summary",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Summarize pricing and inventory by category.",
+    "classification": "read-only"
+  },
+  {
+    "id": "AG-010",
+    "title": "Order status summary",
+    "module": "04-aggregations",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/04-aggregations.sql",
+    "description": "Measure order volume and average identifiers by status.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-001",
+    "title": "Orders with customer names",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Support an order review with customer identity.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-002",
+    "title": "Customers without orders",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Identify dormant accounts.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-003",
+    "title": "Products never ordered",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Find catalogue items with no sales history.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-004",
+    "title": "Order item detail",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Review individual ordered products.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-005",
+    "title": "Customer purchasing history",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Build a customer order history.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-006",
+    "title": "Department employee analysis",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Review department staffing.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-007",
+    "title": "Department staffing with empty departments",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Compare departments including possible empty ones.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-008",
+    "title": "Many-to-many order products",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Inspect the resolved order-product relationship.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-009",
+    "title": "Anti-join customers",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Use NOT EXISTS to identify customers without orders.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-010",
+    "title": "Employee location cross join",
+    "module": "05-relational-queries",
+    "difficulty": "Advanced",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Explore theoretical department-location combinations.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-011",
+    "title": "Employees sharing locations",
+    "module": "05-relational-queries",
+    "difficulty": "Advanced",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Find employee pairs within the same department location.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-012",
+    "title": "Product sales quantity",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Measure units sold by product.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-013",
+    "title": "Customers and completed order counts",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Identify repeat completed-order customers.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-014",
+    "title": "Complex order report",
+    "module": "05-relational-queries",
+    "difficulty": "Advanced",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Combine customer, order, item and product attributes.",
+    "classification": "read-only"
+  },
+  {
+    "id": "RQ-015",
+    "title": "Department payroll with location",
+    "module": "05-relational-queries",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/05-relational-queries.sql",
+    "description": "Create a staffing and payroll report.",
+    "classification": "read-only"
+  },
+  {
+    "id": "DM-001",
+    "title": "Safe isolated insert",
+    "module": "06-data-manipulation",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/06-data-manipulation.sql",
+    "description": "Demonstrate inserting a synthetic customer.",
+    "classification": "mutation"
+  },
+  {
+    "id": "DM-002",
+    "title": "Safe isolated update",
+    "module": "06-data-manipulation",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/06-data-manipulation.sql",
+    "description": "Demonstrate updating a product stock value.",
+    "classification": "mutation"
+  },
+  {
+    "id": "DM-003",
+    "title": "Safe isolated delete",
+    "module": "06-data-manipulation",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/06-data-manipulation.sql",
+    "description": "Demonstrate deleting an inserted fixture.",
+    "classification": "mutation"
+  },
+  {
+    "id": "DM-004",
+    "title": "Explicit transaction rollback",
+    "module": "06-data-manipulation",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/06-data-manipulation.sql",
+    "description": "Demonstrate atomicity for multiple changes.",
+    "classification": "mutation"
+  },
+  {
+    "id": "DM-005",
+    "title": "Safe isolated upsert",
+    "module": "06-data-manipulation",
+    "difficulty": "Advanced",
+    "sql_file": "queries/06-data-manipulation.sql",
+    "description": "Demonstrate conflict handling for a product.",
+    "classification": "mutation"
+  },
+  {
+    "id": "SC-001",
+    "title": "Above-average priced products",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Identify premium catalogue items.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SC-002",
+    "title": "Customers in priority countries",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Reuse a country subquery.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SC-003",
+    "title": "Customers with orders",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Find customers represented in orders.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SC-004",
+    "title": "Customers without orders",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Find customers absent from order history.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SC-005",
+    "title": "Correlated customer order count",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Advanced",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Compare each customer with their order count.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SC-006",
+    "title": "Product sales derived table",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Analyze an aggregated derived table.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SC-007",
+    "title": "Customer order CTE",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Stage customer order counts.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SC-008",
+    "title": "Multiple CTEs",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Advanced",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Stage order and item metrics separately.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SC-009",
+    "title": "Recursive number series",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Generate a small bounded number sequence.",
+    "classification": "read-only"
+  },
+  {
+    "id": "SC-010",
+    "title": "Multi-stage product analysis",
+    "module": "07-subqueries-and-ctes",
+    "difficulty": "Advanced",
+    "sql_file": "queries/07-subqueries-and-ctes.sql",
+    "description": "Calculate product sales and rank by quantity.",
+    "classification": "read-only"
+  },
+  {
+    "id": "WF-001",
+    "title": "Product price row numbers",
+    "module": "08-window-functions",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/08-window-functions.sql",
+    "description": "Create deterministic product price ranks.",
+    "classification": "read-only"
+  },
+  {
+    "id": "WF-002",
+    "title": "Employee salary ranks",
+    "module": "08-window-functions",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/08-window-functions.sql",
+    "description": "Compare employee salary ranks.",
+    "classification": "read-only"
+  },
+  {
+    "id": "WF-003",
+    "title": "Running product inventory",
+    "module": "08-window-functions",
+    "difficulty": "Advanced",
+    "sql_file": "queries/08-window-functions.sql",
+    "description": "Calculate cumulative stock in catalogue order.",
+    "classification": "read-only"
+  },
+  {
+    "id": "WF-004",
+    "title": "Employee salary lag and lead",
+    "module": "08-window-functions",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/08-window-functions.sql",
+    "description": "Compare adjacent employee salaries in deterministic order.",
+    "classification": "read-only"
+  },
+  {
+    "id": "WF-005",
+    "title": "Department salary partition",
+    "module": "08-window-functions",
+    "difficulty": "Advanced",
+    "sql_file": "queries/08-window-functions.sql",
+    "description": "Calculate employee salary rank within department.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BI-001",
+    "title": "Completed order net sales",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Calculate recognised completed-order net sales.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BI-002",
+    "title": "Monthly revenue trend",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Report completed sales by order month.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BI-003",
+    "title": "Average completed order value",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Measure average recognised value per completed order.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BI-004",
+    "title": "Best-selling products",
+    "module": "09-business-intelligence",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Rank products by completed-order quantity.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BI-005",
+    "title": "Revenue by category",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Measure completed net sales by product category.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BI-006",
+    "title": "Revenue by country",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Measure completed sales by customer country.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BI-007",
+    "title": "Customer lifetime revenue",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Measure completed net revenue per customer.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BI-008",
+    "title": "Customer repeat purchase rate",
+    "module": "09-business-intelligence",
+    "difficulty": "Advanced",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Measure the share of completed purchasers with more than one completed order.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BI-009",
+    "title": "Inventory valuation",
+    "module": "09-business-intelligence",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Estimate inventory catalogue value.",
+    "classification": "read-only"
+  },
+  {
+    "id": "BI-010",
+    "title": "Department workforce and payroll",
+    "module": "09-business-intelligence",
+    "difficulty": "Intermediate",
+    "sql_file": "queries/09-business-intelligence.sql",
+    "description": "Compare staff and payroll by department.",
+    "classification": "read-only"
+  }
+]

@@ -807,23 +807,48 @@ function startSqlWorker(mode="analytics") {
   });
   const initTimeout=setTimeout(()=>sqlWorkerReadyReject?.(new Error("Worker initialization exceeded the 10-second limit.")),10000);
   sqlWorker.addEventListener("message",event=>{if(event.data.type==="ready"||event.data.type==="init-error")clearTimeout(initTimeout)});
-  sqlWorker.postMessage({ type: "init", database: Array.from(getSourceBytes()) });
+  sqlWorker.postMessage({ type: "init", mode, database: Array.from(getSourceBytes()) });
   return sqlWorker.ready;
+}
+let editorAssetsPromise;
+function loadEditorAssets() {
+  if (!editorAssetsPromise) {
+    editorAssetsPromise = (async () => {
+      const base = new URL("../vendor/codemirror/", import.meta.url);
+      const stylesheet = document.querySelector('link[href="./styles.css"]');
+      const load = (file, css=false) => new Promise((resolve,reject) => {
+        const node = document.createElement(css ? "link" : "script");
+        node.onload = resolve;
+        node.onerror = () => { node.remove(); reject(new Error(`Unable to load ${file}`)); };
+        if (css) { node.rel="stylesheet"; node.href=new URL(file,base).href; document.head.insertBefore(node,stylesheet); }
+        else { node.src=new URL(file,base).href; document.head.append(node); }
+      });
+      const styles = Promise.all([load("codemirror.css",true),load("show-hint.css",true)]);
+      const scripts = (async () => {
+        for (const file of ["codemirror.js","sql.js","show-hint.js","sql-hint.js"]) await load(file);
+      })();
+      await Promise.all([styles,scripts]);
+    })();
+  }
+  return editorAssetsPromise;
 }
 let labEditor=null;
 function sqlEditorValue(){const editor=window.__nexoraSqlEditor||labEditor;return editor?editor.getValue():document.getElementById("sql-editor")?.value||""}
 function setSqlEditorValue(value){const editor=window.__nexoraSqlEditor||labEditor;if(editor){editor.setValue(value);editor.focus()}else {const textarea=document.getElementById("sql-editor");if(textarea)textarea.value=value}}
-async function lab() {
+async function lab(navigationId) {
   const page=document.getElementById("lab");
-  catalogue=await fetchJson("./assets/catalogue.json");
+  const [, entries] = await Promise.all([loadEditorAssets(),fetchJson("./assets/catalogue.json")]);
+  if (!page.classList.contains("active") || navigationId !== currentNavigation) return;
+  catalogue=entries;
   page.innerHTML=`<div class="lab-layout"><div>
     ${panel("SQL editor",`<div class="mode-switch" role="radiogroup" aria-label="SQL execution mode"><label><input type="radio" name="sql-mode" value="analytics" checked> Read-only Analytics</label><label><input type="radio" name="sql-mode" value="practice"> Disposable Practice Sandbox</label></div><textarea id="sql-editor" class="sql-editor" aria-label="SQL editor" spellcheck="false">${escapeHtml(labPendingQuery||"SELECT * FROM customers LIMIT 20;")}</textarea><div class="lab-actions"><button id="execute-sql" class="primary-button">Execute</button><button id="execute-selected" class="secondary-button">Execute selected</button><button id="cancel-sql" class="secondary-button">Cancel</button><button id="format-sql" class="secondary-button">Format SQL</button><button id="clear-sql" class="secondary-button">Clear</button><button id="copy-sql" class="secondary-button">Copy SQL</button><button id="export-csv" class="secondary-button">Export CSV</button><button id="history-open" class="secondary-button">History</button><button id="reset-db" class="secondary-button">Reset practice database</button></div><div id="sql-status"></div><div id="sql-results"><p class="metric-note">Results will appear here after a query executes.</p></div>`)}
-    </div><aside>${panel("Catalogue","<div class='toolbar'><input id='catalogue-search' placeholder='Search examples'><select id='module-filter'></select></div><div id='catalogue-list' class='catalogue'></div>")}
+    </div><aside>${panel("Catalogue","<div class='toolbar'><input id='catalogue-search' placeholder='Search examples'><select id='module-filter' aria-label='Filter by SQL module'></select></div><div id='catalogue-list' class='catalogue'></div>")}
       ${panel("Schema reference","<input id='schema-search' type='search' placeholder='Search tables or columns'><div id='lab-schema'></div>")}
       ${panel("Query history","<button id='history-clear' class='secondary-button'>Clear history</button><div id='lab-history'></div>")}</aside></div>`;
   const textarea=document.getElementById("sql-editor");
   if(window.CodeMirror && textarea){
     labEditor=CodeMirror.fromTextArea(textarea,{mode:"text/x-sql",lineNumbers:true,lineWrapping:false,indentWithTabs:false,tabSize:2,matchBrackets:true,extraKeys:{"Ctrl-Space":"autocomplete","Ctrl-Enter":()=>executeSql()}});
+    labEditor.getInputField().setAttribute("aria-label", "SQL editor");
     window.__nexoraSqlEditor=labEditor;
     labEditor.setOption("hintOptions",{tables:Object.fromEntries(["customers","products","orders","order_items","departments","employees"].map(table=>[table,[]]))});
   }
@@ -973,7 +998,9 @@ function exportCurrentCsv() {
   downloadCsv([currentResults.columns,...currentResults.values],"nexora-query.csv");
 }
 
+let currentNavigation=0;
 async function navigate(section) {
+  const navigationId=++currentNavigation;
   try {
     document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===section));
     document.querySelectorAll(".nav-item").forEach(button=>{button.classList.toggle("active",button.dataset.section===section);if(button.dataset.section===section)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current")});
@@ -989,9 +1016,10 @@ async function navigate(section) {
       lab:"Execute and explore SQL locally"
     };
     document.getElementById("section-description").textContent=descriptions[section];
-    if(section==="overview")overview(); if(section==="sales")sales(); if(section==="customers")customers(); if(section==="inventory")inventory(); if(section==="workforce")workforce(); if(section==="explorer")explorer(); if(section==="lab")lab();
-    document.getElementById("sidebar").classList.remove("open");
+    if(section==="overview")overview(); if(section==="sales")sales(); if(section==="customers")customers(); if(section==="inventory")inventory(); if(section==="workforce")workforce(); if(section==="explorer")explorer(); if(section==="lab")await lab(navigationId);
+    if (navigationId === currentNavigation) document.getElementById("sidebar").classList.remove("open");
   } catch(error) {
+    if (navigationId !== currentNavigation) return;
     console.error(`Navigation failed for ${section}:`,error);
     const activePage=document.getElementById(section);
     if(activePage) activePage.innerHTML=`<section class="page-error" role="alert"><h2>Unable to load ${titles[section]?.[1]||section}</h2><p>${escapeHtml(error.message||String(error))}</p><p>Refresh the page or return to Executive Overview.</p></section>`;

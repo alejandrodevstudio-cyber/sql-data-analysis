@@ -14,8 +14,11 @@ class SQLLabV27Tests(unittest.TestCase):
 
     def test_sql_lab_has_code_mirror_assets(self):
         html=(ROOT/"demo"/"index.html").read_text(encoding="utf-8")
+        app=(ROOT/"demo"/"js"/"app.js").read_text(encoding="utf-8")
         for asset in ("codemirror.js","sql.js","show-hint.js","sql-hint.js"):
-            self.assertIn(asset,html)
+            self.assertNotIn(f'vendor/codemirror/{asset}',html)
+            self.assertIn(asset,app)
+            self.assertTrue((ROOT/"demo"/"vendor"/"codemirror"/asset).is_file())
 
     def test_worker_has_readonly_and_sandbox_policy(self):
         worker=(ROOT/"demo"/"js"/"sql-worker.js").read_text(encoding="utf-8")

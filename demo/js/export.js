@@ -1,6 +1,6 @@
 export function safeCsvCell(value) {
   let text = String(value ?? "");
-  if (/^[=+\-@]/.test(text)) text = "'" + text;
+  if (/^(?:[\s\u0000-\u001f\u007f\ufeff]*[=+\-@]|[\t\r\n])/.test(text)) text = "'" + text;
   return `"${text.replaceAll('"', '""')}"`;
 }
 

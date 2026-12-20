@@ -1,6 +1,6 @@
 # NEXORA Analytics browser demo
 
-Application version: v3.0.0
+Application version: v3.1.0
 
 SQL Lab uses local pinned CodeMirror 5.65.16 assets and Web Worker SQLite execution. Read-only and practice modes are isolated copies; practice mutations persist only in its worker until reset/recreation.
 

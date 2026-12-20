@@ -2,19 +2,19 @@
 
 ![NEXORA Analytics](nexora-header.svg)
 
-**Application version: 3.0.0**
+**Application version: 3.1.0**
 
 ![Python](https://img.shields.io/badge/Python-standard%20library-3776AB)
 ![SQLite](https://img.shields.io/badge/SQLite-browser%20SQLite-003B57)
 ![JavaScript](https://img.shields.io/badge/JavaScript-browser-F7DF1E)
-![Tests](https://img.shields.io/badge/Python%20tests-69%20passing-2ea44f)
-![CI](https://img.shields.io/badge/CI-workflow%20prepared-lightgrey)
+![Tests](https://img.shields.io/badge/Automated%20tests-86-2ea44f)
+[![CI](https://github.com/alejandrodevstudio-cyber/sql-data-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/alejandrodevstudio-cyber/sql-data-analysis/actions/workflows/ci.yml)
 
 ## Live demo
 
 Public demonstration: https://alejandrodevstudio-cyber.github.io/sql-data-analysis/demo/
 
-**Deployment status: pending publication.** This repository is prepared for GitHub Pages, but publication has not been performed.
+The demo is hosted on GitHub Pages. The CI badge reports the current workflow status.
 
 ## Project overview
 
@@ -32,7 +32,10 @@ The application demonstrates reporting across sales, customers, inventory and wo
 - Six relational tables
 - Four declared foreign-key relationships
 - Python test suite: 69 tests (last local run: passing)
-- JavaScript export tests: 2 tests (last local run: passing)
+- JavaScript export tests: 4 tests (last local run: passing)
+- Chromium browser tests: 13 tests, including two axe checks (last local run: passing)
+- Total automated test cases: 86
+- 11 explicitly declared database indexes
 
 ## Seven application workspaces
 
@@ -91,7 +94,36 @@ Run the JavaScript export tests:
 node --test tests/test_browser_export.mjs
 ```
 
-Browser and worker scripts in [scripts/](scripts/) require a served application and, where stated, Chrome remote debugging. Automated counts are not combined across categories. See [docs/testing-strategy.md](docs/testing-strategy.md).
+Browser and worker scripts in [scripts/](scripts/) require a served application and, where stated, Chrome remote debugging. The total counts distinct test cases across the three suites, not CI matrix repetitions. See [docs/testing-strategy.md](docs/testing-strategy.md).
+
+## Browser regression tests
+
+Development tooling requires Node.js 22.19 or newer. From the repository root:
+
+```powershell
+npm.cmd ci
+npx.cmd playwright install chromium
+npm.cmd test
+npm.cmd run test:e2e
+```
+
+Playwright starts its own local server. On Linux use `npm` and `npx`.
+
+## Local performance audit
+
+Lighthouse 13.9.1, 20 December 2026, Executive Overview, local Python HTTP server:
+
+| Category | Mobile | Desktop |
+| --- | ---: | ---: |
+| Performance | 72 | 97 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+| Agentic Browsing | 100 | 100 |
+
+The final mobile run recorded LCP 7.4 s, TBT 200 ms and CLS 0.006. Initial mobile baseline: performance 67, LCP 10.1 s, TBT 350 ms. These are individual local measurements, not field data or a full accessibility certification. Mobile LCP remains a known limitation.
+
+CodeMirror loads on demand; SQLite download and WASM initialization overlap; overview charts render near the viewport. No application features were removed to improve scores.
 
 ## Local setup
 
@@ -133,7 +165,7 @@ All business records are synthetic. SQL Lab policy and browser isolation are not
 
 ## Future learning objectives
 
-- Expand browser regression coverage
+- Expand browser regression coverage beyond the 13 current Chromium cases
 - Exercise worker timeout and recovery behavior in CI
 - Improve automated accessibility checks
 - Evaluate a maintained deployment pipeline

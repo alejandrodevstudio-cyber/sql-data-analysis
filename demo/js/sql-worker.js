@@ -2,12 +2,16 @@ importScripts("../assets/sql-wasm.js");
 
 let SQL;
 let database;
+let workerMode;
 
 async function initialise(payload) {
+  workerMode = payload.mode ?? "analytics";
+  if (!["analytics", "practice"].includes(workerMode)) throw new Error("Invalid worker mode.");
   SQL = await initSqlJs({ locateFile: file => "../assets/" + file });
   database = payload.database
     ? new SQL.Database(new Uint8Array(payload.database))
     : new SQL.Database();
+  database.run(workerMode === "analytics" ? "PRAGMA query_only=ON" : "PRAGMA query_only=OFF");
   postMessage({ type: "ready" });
 }
 
@@ -20,6 +24,10 @@ onmessage = async event => {
   if (message.type === "execute") {
     if (!database) {
       postMessage({ type: "error", id: message.id, error: "Worker database is not initialized." });
+      return;
+    }
+    if (message.mode !== workerMode) {
+      postMessage({ type: "error", id: message.id, error: "Worker mode mismatch." });
       return;
     }
     const started = performance.now();
@@ -39,6 +47,7 @@ onmessage = async event => {
       }
     }
     try {
+      if (workerMode === "analytics") database.run("PRAGMA query_only=ON");
       const result = database.exec(message.sql);
       postMessage({ type: "result", id: message.id, duration: performance.now() - started, result });
     } catch (error) {
@@ -49,6 +58,7 @@ onmessage = async event => {
     try {
       database.close();
       database = new SQL.Database(new Uint8Array(message.database));
+      database.run(workerMode === "analytics" ? "PRAGMA query_only=ON" : "PRAGMA query_only=OFF");
       postMessage({ type: "reset-result", id: message.id });
     } catch (error) {
       postMessage({ type: "error", id: message.id, error: error.message });

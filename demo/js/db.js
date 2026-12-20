@@ -6,12 +6,15 @@ let sourceBytes;
 
 export async function initialiseDatabase() {
   if (!database) {
-    SQL = await window.initSqlJs({
-      locateFile: file => assets + file,
-    });
-    const response = await fetch(assets + "nexora.sqlite");
-    if (!response.ok) throw new Error(`Could not load nexora.sqlite (${response.status})`);
-    sourceBytes = new Uint8Array(await response.arrayBuffer());
+    const [engine, bytes] = await Promise.all([
+      window.initSqlJs({locateFile: file => assets + file}),
+      fetch(assets + "nexora.sqlite").then(response => {
+        if (!response.ok) throw new Error(`Could not load nexora.sqlite (${response.status})`);
+        return response.arrayBuffer();
+      })
+    ]);
+    SQL = engine;
+    sourceBytes = new Uint8Array(bytes);
     database = new SQL.Database(sourceBytes);
   }
   return database;

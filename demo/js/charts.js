@@ -12,12 +12,43 @@ export function emptyChart(canvasId, message="No data in the selected period.") 
 
 export function destroyChart(id) {
   const canvas = typeof id === "string" ? document.getElementById(id) : id;
-  if (canvas) Chart.getChart(canvas)?.destroy();
+  if (canvas) {
+    overviewObserver?.unobserve(canvas);
+    pendingOverviewCharts.delete(canvas);
+    Chart.getChart(canvas)?.destroy();
+  }
   charts.get(id)?.destroy();
   charts.delete(id);
 }
 
+// Deferred overview charts: render only near the viewport.
+const overviewChartIds = new Set(["monthly-chart", "status-chart", "category-chart", "country-chart", "best-chart"]);
+const pendingOverviewCharts = new Map();
+const overviewObserver = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const canvas = entry.target;
+    const args = pendingOverviewCharts.get(canvas);
+    if (!args) continue;
+    overviewObserver.unobserve(canvas);
+    pendingOverviewCharts.delete(canvas);
+    if (canvas.isConnected) renderChartNow(...args);
+  }
+}, {rootMargin:"150px 0px"}) : null;
+
 export function renderChart(id, type, labels, values, options={}) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  if (overviewObserver && overviewChartIds.has(id) && !Chart.getChart(canvas)) {
+    // Replace pending data on filter changes instead of queuing stale renders.
+    pendingOverviewCharts.set(canvas, [id, type, labels, values, options]);
+    overviewObserver.observe(canvas);
+    return;
+  }
+  renderChartNow(id, type, labels, values, options);
+}
+
+function renderChartNow(id, type, labels, values, options={}) {
   const canvas = document.getElementById(id);
   if (!canvas) return;
   Chart.getChart(canvas)?.destroy();
@@ -53,6 +84,7 @@ export function renderChart(id, type, labels, values, options={}) {
       borderWidth: type === "doughnut" ? 2 : 1, fill: type === "line", tension:.32 }] },
     options: {
       responsive:true, maintainAspectRatio:false,
+      animation:false,
       indexAxis: options.indexAxis || "x",
       cutout: type==="doughnut" ? "68%" : undefined,
       plugins:{

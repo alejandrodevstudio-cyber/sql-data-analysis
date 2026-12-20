@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.1.0 — Quality and performance audit
+
+- Reinforce SQL Lab read-only mode and disposable practice isolation.
+- Extend CSV formula-prefix protection.
+- Improve SQL editor labels and syntax highlighting contrast.
+- Load CodeMirror on demand and overlap database download with WASM initialization.
+- Defer overview chart rendering and disable chart animations.
+- Add reproducible npm tooling, Chromium and axe regression coverage.
+- Record 69 Python, 4 JavaScript and 13 browser test cases.
+- Document local Lighthouse performance of 72 mobile and 97 desktop, with 100 in the other four categories.
+
+
 ## 3.0.0 — Public release preparation
 
 - Updated application and browser metadata to 3.0.0.

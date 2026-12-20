@@ -20,6 +20,6 @@
   </g>
   <g transform="translate(180 260)" font-family="Arial,Helvetica,sans-serif">
     <rect width="840" height="58" rx="8" fill="#101c33" stroke="#344160"/>
-    <g fill="#dce9ff" font-size="16"><text x="24" y="36">100 SQL examples</text><text x="230" y="36">Seven workspaces</text><text x="438" y="36">1,026 synthetic records</text><text x="700" y="36">Six relational tables</text></g>
+    <g fill="#dce9ff" font-size="16"><text x="24" y="36">100 SQL examples</text><text x="230" y="36">Seven workspaces</text><text x="438" y="36">1,026 synthetic records</text><text x="700" y="36">86 automated tests</text></g>
   </g>
 </svg>
